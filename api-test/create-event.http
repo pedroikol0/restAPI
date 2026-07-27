@@ -1,0 +1,9 @@
+POST http://localhost:8080/events
+content-type: application/json
+
+{
+    "name": "Festa de 20 anos da Audfran",
+    "description": "Festa de aniversário",
+    "location": "Avenida Cillos, Americana - SP",
+    "datetime": "2026-03-31T15:00:00.000Z"
+}

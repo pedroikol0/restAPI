@@ -1,0 +1,9 @@
+PUT http://localhost:8080/events/2
+content-type: application/json
+
+{
+    "name": "Festa em comemoracao aos 20 anos de Audfran!",
+    "description": "Evento comemorativo empresarial",
+    "location": "Avenida Cillos, Americana - SP",
+    "datetime": "2026-03-31T15:00:00Z"
+}
