@@ -1,5 +1,6 @@
-PUT http://localhost:8080/events/2
+PUT http://localhost:8080/events/5
 content-type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3RAZXhhbXBsZS5jb20iLCJleHAiOjE3ODUyNjk5NDcsInVzZXJJZCI6MH0.PdGeCugO6nx4KPv_h8hhxGfrHjXSsOMaBmi7DBJXPis
 
 {
     "name": "Festa em comemoracao aos 20 anos de Audfran!",

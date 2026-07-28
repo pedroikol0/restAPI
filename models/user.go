@@ -1,6 +1,11 @@
 package models
 
-import "main.go/db"
+import (
+	"errors"
+
+	"main.go/db"
+	"main.go/utils"
+)
 
 type User struct {
 	ID       int64
@@ -18,7 +23,12 @@ func Save(u *User) error {
 
 	defer stmt.Close()
 
-	result, err := stmt.Exec(u.Email, u.Password)	
+	hashedPassword, err := utils.HashPassword(u.Password)
+	if err != nil {
+		return err
+	}
+
+	result, err := stmt.Exec(u.Email, hashedPassword)
 
 	if err != nil {
 		return err
@@ -28,4 +38,24 @@ func Save(u *User) error {
 
 	u.ID = userId
 	return err
+}
+
+func (u User) ValidateCredentials() error {
+	query := "SELECT id, password FROM users WHERE email = ?"
+	row := db.DB.QueryRow(query, u.Email)
+
+	var retrievedPassword string
+	err := row.Scan(&u.ID, &retrievedPassword)
+
+	if err != nil {
+		return err
+	}
+
+	passwordIsValid := utils.CheckPasswordHash(u.Password, retrievedPassword)
+
+	if !passwordIsValid {
+		return errors.New("Credential Invalid")
+	}
+
+	return nil
 }

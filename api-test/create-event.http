@@ -1,9 +1,9 @@
 POST http://localhost:8080/events
 content-type: application/json
-
+authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3QyQGV4YW1wbGUuY29tIiwiZXhwIjoxNzg1MjcwMDAxLCJ1c2VySWQiOjB9.QIlYxecUDVY6oYMS0yQP38XSQmRk32r52_grqLK4asQ
 {
-    "name": "Festa de 20 anos da Audfran",
-    "description": "Festa de aniversário",
-    "location": "Avenida Cillos, Americana - SP",
+    "name": "Festa de 22 anos da Audfran",
+    "description": "aniversário",
+    "location": "Avenida Cillos",
     "datetime": "2026-03-31T15:00:00.000Z"
 }
